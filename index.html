@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Prestige Apparel Hero</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="page">
+        <header class="site-header">
+            <a class="logo" href="#">Prestige Apparel</a>
+            <nav class="nav" aria-label="Main navigation">
+                <ul class="nav-list">
+                    <li><a href="#">Homepage</a></li>
+                    <li><a href="#">Product</a></li>
+                    <li><a href="#">Fabric</a></li>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Get Started</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main>
+            <section class="hero">
+                <svg class="blob" viewBox="0 0 790 528" preserveAspectRatio="none" aria-hidden="true">
+                    <path fill="#C6920B" d="M474 0 C494 14 520 20 508 40 C498 58 520 66 513 84
+                    C506 104 528 112 516 130 C502 150 470 150 477 168 C484 186 508 192 503 210
+                    C498 232 470 238 468 262 C466 284 492 290 497 306 C502 322 470 330 460 352
+                    C452 372 470 392 450 440 C440 470 436 500 432 528 L790 528 L790 0 Z" />
+                </svg>
+
+                <div class="hero-grid">
+                    <div class="hero-content">
+                        <h1 class="headline">
+                            Where Style<br>Meets
+                            <span class="swap"><span class="word" id="word">Luxury</span></span>
+                        </h1>
+
+                        <p class="tagline">Define your style with Prestige Apparel where every piece speaks power,
+                            confidence, and undeniable presence.</p>
+
+                        <div class="cta-wrap">
+                            <a class="cta" href="#">Subscribe Now.</a>
+                        </div>
+                    </div>
+
+                    <div class="hero-visual">
+                        <svg class="arc" viewBox="0 -110 270 110" aria-hidden="true">
+                            <defs>
+                                <path id="arcPath" d="M 5 -17 A 160 160 0 0 1 263 -24" />
+                            </defs>
+                            <text>
+                                <textPath href="#arcPath" startOffset="2%">Prestige Apparel</textPath>
+                            </text>
+                        </svg>
+
+                        <div class="card">
+                            <img class="model" src="model.jpg" alt="Model wearing Prestige Apparel">
+                            <div class="badge"><span>Prestige<br>Apparel</span></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== Activity B: Table & Media Player ===== -->
+            <section class="showcase" id="collection">
+                <h2 class="section-title">Our Collection</h2>
+
+                <div class="table-wrap">
+                    <table class="price-table">
+                        <caption>Prestige Apparel Price List</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Product</th>
+                                <th scope="col">Fabric</th>
+                                <th scope="col">Sizes</th>
+                                <th scope="col">Price</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Classic Denim Shirt</td>
+                                <td>Cotton Denim</td>
+                                <td>S - XL</td>
+                                <td>&#8369;1,499</td>
+                            </tr>
+                            <tr>
+                                <td>Urban Chino Pants</td>
+                                <td>Cotton Twill</td>
+                                <td>28 - 38</td>
+                                <td>&#8369;1,799</td>
+                            </tr>
+                            <tr>
+                                <td>Signature Blazer</td>
+                                <td>Wool Blend</td>
+                                <td>S - XXL</td>
+                                <td>&#8369;3,999</td>
+                            </tr>
+                            <tr>
+                                <td>Travel Backpack</td>
+                                <td>Canvas &amp; Leather</td>
+                                <td>One Size</td>
+                                <td>&#8369;2,299</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="media-grid">
+                    <div class="media-box">
+                        <h3>Brand Model's</h3>
+                        <video controls autoplay muted loop playsinline preload="auto" poster="model.jpg">
+                            <source src="model.mp4" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Background music (hidden, controlled by the button) -->
+    <audio id="themeAudio" autoplay loop preload="auto">
+        <source src="audio.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Floating music button -->
+    <button class="music-btn" id="musicBtn" type="button" aria-label="Play or pause music">
+        <span class="music-icon" id="musicIcon">&#10074;&#10074;</span>
+        <span class="music-text" id="musicText">Pause Music</span>
+    </button>
+
+    <script>
+        // Headline word rotation (slides up). Opens on "Luxury" to match the Figma design.
+        const words = ["Luxury", "Comfort", "Purpose", "Innovation", "Excellence", "Confidence", "Success", "Power"];
+        const el = document.getElementById("word");
+        let i = 0;
+
+        setInterval(() => {
+            el.classList.add("out");
+            setTimeout(() => {
+                i = (i + 1) % words.length;
+                el.textContent = words[i];
+                el.classList.remove("out");
+                el.classList.add("in");
+                setTimeout(() => el.classList.remove("in"), 360);
+            }, 350);
+        }, 2000);
+
+        // Automatic music: try to play as soon as the website opens.
+        // If the browser blocks it, the music starts on the first click, tap or key press.
+        const audio = document.getElementById("themeAudio");
+        const musicBtn = document.getElementById("musicBtn");
+        const musicIcon = document.getElementById("musicIcon");
+        const musicText = document.getElementById("musicText");
+        const events = ["pointerdown", "click", "touchstart", "keydown"];
+
+        function startMusic(e) {
+            // let the button handle its own clicks
+            if (e && e.target && e.target.closest && e.target.closest("#musicBtn")) return;
+            audio.play().catch(() => { /* blocked: wait for first interaction */});
+        }
+
+        function stopWaiting() {
+            events.forEach((evt) => window.removeEventListener(evt, startMusic));
+        }
+
+        // Keep the button in sync with the audio (works for the player controls too)
+        audio.addEventListener("play", () => {
+            musicIcon.innerHTML = "&#10074;&#10074;";
+            musicText.textContent = "Pause Music";
+            musicBtn.classList.add("playing");
+            stopWaiting();
+        });
+        audio.addEventListener("pause", () => {
+            musicIcon.innerHTML = "&#9654;";
+            musicText.textContent = "Play Music";
+            musicBtn.classList.remove("playing");
+        });
+
+        // Play / stop button
+        musicBtn.addEventListener("click", () => {
+            if (audio.paused) audio.play();
+            else audio.pause();
+        });
+
+        audio.volume = 0.6;
+        // Show "Play" until the music actually starts
+        musicIcon.innerHTML = "&#9654;";
+        musicText.textContent = "Play Music";
+        startMusic();
+        events.forEach((evt) => window.addEventListener(evt, startMusic));
+    </script>
+</body>
+
+</html>

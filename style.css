@@ -1,0 +1,500 @@
+/* Prestige Apparel – Hero */
+@import url("https://fonts.googleapis.com/css2?family=Orbitron&display=swap");
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --bg: #F5BC4E;
+    --blob: #C6920B;
+    --ink: #0A0A0A;
+    --accent: #B55AA9;
+    --box: #F3C168;
+    --btn: #BE8B3B;
+    --nav-hover: #D0910A;
+    --font: "Orbitron", system-ui, sans-serif;
+}
+
+html,
+body {
+    background: #111;
+    min-height: 100%;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    padding: 32px 16px;
+    font-family: var(--font);
+}
+
+.page {
+    width: 100%;
+    max-width: 960px;
+    background: var(--bg);
+    overflow: hidden;
+}
+
+/* ---------- NAV (Flexbox) ---------- */
+.site-header {
+    position: relative;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 4px 12px;
+    min-height: 33px;
+    background: linear-gradient(100deg, #F6B21E 0%, #EE7C15 45%, #E1300F 100%);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .35);
+}
+
+.site-header a {
+    display: block;
+    padding: 0 10px;
+    height: 25px;
+    line-height: 25px;
+    color: #fff;
+    text-decoration: none;
+    font-size: 11.5px;
+    letter-spacing: .6px;
+    white-space: nowrap;
+    border-radius: 8px;
+    transition: background-color .25s ease;
+}
+
+.site-header a:hover {
+    background: var(--nav-hover);
+}
+
+.site-header .logo {
+    padding-left: 0;
+}
+
+.site-header .logo:hover {
+    background: none;
+}
+
+.nav {
+    flex: 1;
+}
+
+.nav-list {
+    display: flex;
+    justify-content: space-between;
+    list-style: none;
+    max-width: 600px;
+    margin-left: auto;
+}
+
+/* ---------- HERO (Grid) ---------- */
+.hero {
+    position: relative;
+    padding: 40px 0 0;
+    min-height: 528px;
+}
+
+.blob {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.hero-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.75fr 1fr;
+    gap: 0 24px;
+    align-items: start;
+    padding: 0 8px 12px 14px;
+}
+
+.hero-content {
+    display: grid;
+    grid-template-rows: auto auto auto;
+    gap: 28px;
+}
+
+/* ---------- HEADLINE ---------- */
+.headline {
+    padding: 0 0 0 44px;
+    margin-top: 8px;
+    font-size: clamp(24px, 4vw, 32px);
+    line-height: 1.7;
+    font-weight: 400;
+    letter-spacing: .5px;
+    color: var(--ink);
+}
+
+.headline .swap {
+    display: inline-block;
+    height: 1.7em;
+    overflow: hidden;
+    vertical-align: top;
+}
+
+.headline .word {
+    display: block;
+    color: var(--accent);
+}
+
+.headline .word.out {
+    animation: out .35s ease forwards;
+}
+
+.headline .word.in {
+    animation: in .35s ease forwards;
+}
+
+@keyframes out {
+    to {
+        transform: translateY(-100%);
+        opacity: 0;
+    }
+}
+
+@keyframes in {
+    from {
+        transform: translateY(100%);
+        opacity: 0;
+    }
+
+    to {
+        transform: none;
+        opacity: 1;
+    }
+}
+
+/* ---------- TAGLINE ---------- */
+.tagline {
+    display: flex;
+    align-items: center;
+    min-height: 118px;
+    padding: 12px 6px;
+    background: var(--box);
+    border: 1px solid var(--ink);
+    border-radius: 18px;
+    font-size: 14.5px;
+    line-height: 1.2;
+    letter-spacing: .2px;
+    color: var(--ink);
+}
+
+/* ---------- CTA ---------- */
+.cta-wrap {
+    display: flex;
+    padding-left: 84px;
+}
+
+.cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 248px;
+    max-width: 100%;
+    height: 80px;
+    background: var(--btn);
+    border: 1px solid #3d2a0a;
+    border-radius: 22px;
+    color: #fff;
+    font-size: 22px;
+    letter-spacing: .8px;
+    text-decoration: none;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, .25);
+    transition: color .25s ease;
+}
+
+.cta:hover {
+    color: var(--ink);
+}
+
+/* ---------- VISUAL: ARC + MODEL CARD ---------- */
+.hero-visual {
+    display: flex;
+    flex-direction: column;
+    align-self: end;
+    width: 100%;
+    max-width: 263px;
+    justify-self: end;
+}
+
+.arc {
+    display: block;
+    width: 100%;
+    margin-bottom: -4px;
+    overflow: visible;
+}
+
+.arc text {
+    font-family: var(--font);
+    font-size: 27px;
+    letter-spacing: 1px;
+    fill: var(--ink);
+}
+
+.card {
+    position: relative;
+    aspect-ratio: 263 / 349;
+    border: 2px solid var(--ink);
+    border-radius: 38px;
+    overflow: hidden;
+    background: #d9cdb2;
+}
+
+.model {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* Covers the "SIMPLE TEXT" label baked into the stock image, as in the Figma design */
+.card::before {
+    content: "";
+    position: absolute;
+    top: 11%;
+    left: 32%;
+    width: 64%;
+    height: 10%;
+    background: #E3D7BF;
+    z-index: 1;
+}
+
+.badge {
+    position: absolute;
+    top: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 132px;
+    height: 40px;
+    text-align: center;
+    background: var(--blob);
+    border: 1px solid var(--ink);
+    border-radius: 20px;
+    font-size: 15px;
+    line-height: 17px;
+    color: var(--ink);
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 768px) {
+    .site-header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 8px 12px;
+    }
+
+    .nav {
+        width: 100%;
+    }
+
+    .nav-list {
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        gap: 4px;
+        max-width: none;
+    }
+
+    .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding: 0 16px 24px;
+    }
+
+    .blob {
+        height: 55%;
+        top: auto;
+        bottom: 0;
+    }
+
+    .headline {
+        padding-left: 0;
+        text-align: center;
+    }
+
+    .cta-wrap {
+        padding-left: 0;
+        justify-content: center;
+    }
+
+    .hero-visual {
+        justify-self: center;
+        align-self: center;
+    }
+}
+
+@media (max-width: 420px) {
+    .tagline {
+        font-size: 13px;
+    }
+
+    .cta {
+        height: 64px;
+        font-size: 18px;
+    }
+}
+
+/* ---------- SHOWCASE: TABLE + MEDIA PLAYER ---------- */
+.showcase {
+    padding: 40px 24px 48px;
+    background: var(--bg);
+}
+
+.section-title {
+    margin-bottom: 20px;
+    text-align: center;
+    font-size: 24px;
+    font-weight: 400;
+    letter-spacing: .5px;
+    color: var(--ink);
+}
+
+.table-wrap {
+    overflow-x: auto;
+    margin-bottom: 36px;
+}
+
+.price-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--box);
+    border: 1px solid var(--ink);
+    font-size: 13px;
+}
+
+.price-table caption {
+    padding-bottom: 8px;
+    font-size: 15px;
+    letter-spacing: .5px;
+    color: var(--ink);
+}
+
+.price-table th,
+.price-table td {
+    padding: 10px 12px;
+    text-align: left;
+    border: 1px solid var(--ink);
+}
+
+.price-table thead th {
+    background: var(--btn);
+    color: #fff;
+    letter-spacing: .6px;
+}
+
+.price-table tbody tr:nth-child(even) {
+    background: #EBB65A;
+}
+
+.price-table tbody tr:hover {
+    background: var(--nav-hover);
+    color: #fff;
+}
+
+.media-grid {
+    display: grid;
+    grid-template-columns: 300px;
+    justify-content: center;
+    gap: 24px;
+    align-items: start;
+}
+
+.media-box {
+    padding: 16px;
+    background: var(--box);
+    border: 1px solid var(--ink);
+    border-radius: 18px;
+}
+
+.media-box h3 {
+    margin-bottom: 12px;
+    font-size: 15px;
+    font-weight: 400;
+    letter-spacing: .5px;
+    color: var(--ink);
+}
+
+.media-box video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    /* same shape as the video, so no black bars */
+    object-fit: cover;
+    /* fills the box edge to edge */
+    border-radius: 12px;
+    background: var(--box);
+}
+
+.media-box audio {
+    display: block;
+    width: 100%;
+}
+
+@media (max-width: 768px) {
+    .media-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .media-box:first-child {
+        max-width: 320px;
+        margin: 0 auto;
+        width: 100%;
+    }
+}
+
+/* ---------- FLOATING MUSIC BUTTON ---------- */
+.music-btn {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 18px;
+    font-family: var(--font);
+    font-size: 12px;
+    letter-spacing: .6px;
+    color: #fff;
+    background: var(--btn);
+    border: 1px solid var(--ink);
+    border-radius: 999px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, .4);
+    cursor: pointer;
+    transition: background-color .25s ease, transform .15s ease;
+}
+
+.music-btn:hover {
+    background: var(--nav-hover);
+    transform: translateY(-2px);
+}
+
+.music-btn.playing .music-icon {
+    animation: pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    50% {
+        opacity: .4;
+    }
+}
+
+@media (max-width: 420px) {
+    .music-btn {
+        right: 12px;
+        bottom: 12px;
+        padding: 10px 14px;
+        font-size: 11px;
+    }
+}
